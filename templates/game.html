@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Number Challenge | NUMBERVERSE</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="game-page">
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <nav class="nv-navbar">
+        <div class="nv-logo">NUMBER<span>VERSE</span></div>
+
+        <div class="nv-nav-links">
+            <a href="/">Home</a>
+            <a href="/game">Number Game</a>
+            <a href="/word-counter">Word Counter</a>
+        </div>
+    </nav>
+
+    <main class="game-container">
+
+        <div class="game-heading">
+            <div class="nv-badge">✦ CHALLENGE 01</div>
+
+            <h1>NUMBER <span>HUNT</span></h1>
+
+            <p>Can you discover the secret number?</p>
+        </div>
+
+        <div class="game-card">
+
+            <div class="game-status">
+                <div>
+                    <span>ATTEMPTS</span>
+                    <h2>{{ attempts }} / 7</h2>
+                </div>
+
+                <div>
+                    <span>BEST SCORE</span>
+                    <h2>{{ best_score }}</h2>
+                </div>
+            </div>
+
+            <div class="game-question">
+                <div class="question-circle">?</div>
+
+                <h2>Find the Secret Number</h2>
+
+                <p>I'm thinking of a number between 1 and 100.</p>
+            </div>
+
+            <div class="game-message">
+                {{ message }}
+            </div>
+
+            {% if not game_over %}
+
+            <form method="POST" class="game-form">
+
+                <input
+                    type="number"
+                    name="guess"
+                    min="1"
+                    max="100"
+                    placeholder="Enter your guess..."
+                    required
+                >
+
+                <button type="submit">
+                    SUBMIT GUESS →
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <div class="game-finished">
+                <h3>CHALLENGE COMPLETED!</h3>
+                <p>Ready for another round?</p>
+            </div>
+
+            {% endif %}
+
+            <form method="POST">
+                <input type="hidden" name="action" value="restart">
+
+                <button type="submit" class="restart-button">
+                    ↻ PLAY AGAIN
+                </button>
+            </form>
+
+        </div>
+
+        <a href="/" class="game-back-link">← Back to Home</a>
+
+    </main>
+
+    <footer class="nv-footer">
+        <p>© 2026 NUMBERVERSE | Built with Python & Flask</p>
+        <p>Think. Guess. Discover.</p>
+    </footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

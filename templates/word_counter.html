@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Word Analyzer | NUMBERVERSE</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="word-page">
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <nav class="nv-navbar">
+        <div class="nv-logo">NUMBER<span>VERSE</span></div>
+
+        <div class="nv-nav-links">
+            <a href="/">Home</a>
+            <a href="/game">Number Game</a>
+            <a href="/word-counter">Word Counter</a>
+        </div>
+    </nav>
+
+    <main class="word-container">
+
+        <div class="word-heading">
+
+            <div class="nv-badge">✦ CHALLENGE 02</div>
+
+            <h1>WORD <span>ANALYZER</span></h1>
+
+            <p>Explore your text. Discover the power of words.</p>
+
+        </div>
+
+        <div class="word-card">
+
+            <div class="word-card-heading">
+                <h2>✍️ Your Text Workspace</h2>
+                <p>Type your text or upload a .txt file to analyze it.</p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <textarea
+                    name="text"
+                    id="textInput"
+                    placeholder="Start typing or paste your text here..."
+                >{{ request.form.get('text', '') }}</textarea>
+
+                <div class="live-counter">
+
+                    <div>
+                        <span id="liveWords">0</span>
+                        <p>Words</p>
+                    </div>
+
+                    <div>
+                        <span id="liveCharacters">0</span>
+                        <p>Characters</p>
+                    </div>
+
+                    <div>
+                        <span id="liveNoSpaces">0</span>
+                        <p>Without Spaces</p>
+                    </div>
+
+                </div>
+
+                <div class="word-upload">
+                    <label for="fileInput">📁 Upload a Text File</label>
+
+                    <input
+                        type="file"
+                        name="file"
+                        id="fileInput"
+                        accept=".txt,text/plain"
+                    >
+                </div>
+
+                <button type="submit" class="analyze-button">
+                    ANALYZE MY TEXT →
+                </button>
+
+            </form>
+
+            {% if error %}
+
+                <div class="word-error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+            {% if request.method == "POST" and not error %}
+
+                <section class="results-section">
+
+                    <div class="results-heading">
+                        <span>✦ ANALYSIS COMPLETE</span>
+                        <h2>Your Text Insights</h2>
+                    </div>
+
+                    <div class="result-stats">
+
+                        <div class="result-box">
+                            <h3>{{ total_words }}</h3>
+                            <p>Total Words</p>
+                        </div>
+
+                        <div class="result-box">
+                            <h3>{{ unique_words }}</h3>
+                            <p>Unique Words</p>
+                        </div>
+
+                    </div>
+
+                    <div class="frequency-card">
+
+                        <h3>📊 Most Frequently Used Words</h3>
+
+                        {% if top_words %}
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Word</th>
+                                        <th>Frequency</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for word, count in top_words %}
+                                    <tr>
+                                        <td>#{{ loop.index }}</td>
+                                        <td>{{ word }}</td>
+                                        <td>{{ count }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+
+                        {% else %}
+
+                            <p>No words found. Enter some text to analyze.</p>
+
+                        {% endif %}
+
+                    </div>
+
+                </section>
+
+            {% endif %}
+
+        </div>
+
+        <a href="/" class="word-back-link">← Back to Home</a>
+
+    </main>
+
+    <footer class="nv-footer">
+        <p>© 2026 NUMBERVERSE | Built with Python & Flask</p>
+        <p>Think. Guess. Discover.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

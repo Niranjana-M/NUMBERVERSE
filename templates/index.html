@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NUMBERVERSE | Think. Guess. Discover.</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="home-page">
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- Navigation -->
+    <nav class="nv-navbar">
+        <div class="nv-logo">NUMBER<span>VERSE</span></div>
+
+        <div class="nv-nav-links">
+            <a href="/">Home</a>
+            <a href="/game">Number Game</a>
+            <a href="/word-counter">Word Counter</a>
+        </div>
+
+        <a href="/game" class="nv-nav-button">Get Started ↗</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="nv-hero">
+
+        <div class="nv-hero-content">
+
+            <div class="nv-badge">
+                ✦ YOUR INTERACTIVE MINI TOOLBOX
+            </div>
+
+            <h1>
+                THINK.
+                <span>GUESS.</span>
+                DISCOVER.
+            </h1>
+
+            <p class="nv-description">
+                Challenge your brain, test your guessing skills,
+                and explore words in a whole new interactive experience.
+            </p>
+
+            <div class="nv-buttons">
+                <a href="/game" class="nv-primary-button">
+                    Play Number Game →
+                </a>
+
+                <a href="/word-counter" class="nv-secondary-button">
+                    Explore Word Counter
+                </a>
+            </div>
+
+            <div class="nv-stats">
+                <div>
+                    <h3>01</h3>
+                    <p>Guessing Game</p>
+                </div>
+
+                <div>
+                    <h3>02</h3>
+                    <p>Word Analyzer</p>
+                </div>
+
+                <div>
+                    <h3>∞</h3>
+                    <p>Fun & Learning</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 3D Visual -->
+        <div class="nv-visual">
+
+            <div class="nv-orbit orbit-one"></div>
+            <div class="nv-orbit orbit-two"></div>
+
+            <div class="nv-floating-card">
+                <div class="nv-card-top">
+                    <span>✦ NUMBERVERSE</span>
+                    <span class="nv-live">● LIVE</span>
+                </div>
+
+                <div class="nv-number">?</div>
+
+                <h2>READY TO PLAY?</h2>
+
+                <p>Your next challenge is waiting.</p>
+
+                <div class="nv-card-bottom">
+                    <span>THINK SMARTER</span>
+                    <span>01 / 02</span>
+                </div>
+            </div>
+
+            <div class="nv-small-card card-top">
+                ✨ Brain Challenge
+            </div>
+
+            <div class="nv-small-card card-bottom">
+                🚀 Explore & Learn
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Feature Cards -->
+    <section class="nv-features">
+
+        <div class="nv-section-heading">
+            <p>EXPLORE YOUR TOOLS</p>
+            <h2>Choose Your Challenge</h2>
+        </div>
+
+        <div class="nv-feature-container">
+
+            <div class="nv-feature-card game-feature">
+                <div class="nv-feature-icon">🎯</div>
+
+                <span class="nv-feature-label">CHALLENGE 01</span>
+
+                <h2>Number Guessing Game</h2>
+
+                <p>
+                    Can you find the secret number?
+                    Test your logic with an exciting guessing challenge.
+                </p>
+
+                <a href="/game">Start Playing →</a>
+            </div>
+
+            <div class="nv-feature-card word-feature">
+                <div class="nv-feature-icon">🔤</div>
+
+                <span class="nv-feature-label">CHALLENGE 02</span>
+
+                <h2>Word Counter</h2>
+
+                <p>
+                    Analyze your text, count words,
+                    discover character statistics and find common words.
+                </p>
+
+                <a href="/word-counter">Analyze Text →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="nv-footer">
+        <p>© 2026 NUMBERVERSE | Built with Python & Flask</p>
+        <p>Think. Guess. Discover.</p>
+    </footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
