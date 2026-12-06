@@ -27,6 +27,13 @@ NUMBERVERSE is an interactive Python Flask web application featuring a Number Gu
 - CSS3
 - JavaScript
 
+## 🌐 Live Demo
+
+**Try NUMBERVERSE here:**  
+https://numberverse.onrender.com
+
+Explore the Number Guessing Game and Word Analyzer!
+
 ## 📁 Project Structure
 
 ```text
