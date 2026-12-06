@@ -1,10 +1,14 @@
+import os
 from flask import Flask, render_template, request, session, redirect, url_for
 import random
 import string
 from collections import Counter
 
 app = Flask(__name__)
-app.secret_key = "python-mini-tools-secret-key"
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "numberverse-local-development-key"
+)
 
 
 @app.route("/")
